@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0"
+    />
+
+    <meta
+      name="description"
+      content="Monitor local de consumo do Codex"
+    />
+
+    <title>Monitor de Tokens — Codex</title>
+
+    <link rel="stylesheet" href="/style.css" />
+  </head>
+
+  <body>
+    <main class="dashboard">
+      <header class="page-header">
+        <div>
+          <p class="eyebrow">MONITOR LOCAL</p>
+
+          <h1>Consumo do Codex</h1>
+
+          <p class="page-description">
+            Acompanhe o limite semanal e o ritmo de uso da sua conta.
+          </p>
+        </div>
+
+        <div class="connection-status">
+          <span class="connection-dot"></span>
+          <span>Conectado</span>
+        </div>
+      </header>
+
+      <section class="dashboard-grid">
+        <!-- Painel principal: limite semanal -->
+        <article
+          id="app-card"
+          class="card gauge-card"
+          data-status="normal"
+        >
+          <header class="card-header">
+            <div>
+              <p class="card-eyebrow">PLANO CHATGPT</p>
+              <h2>Limite semanal</h2>
+            </div>
+
+            <span class="weekly-badge">
+              7 dias
+            </span>
+          </header>
+
+          <div class="gauge-container">
+            <svg
+              class="gauge"
+              viewBox="0 0 220 125"
+              role="img"
+              aria-label="Percentual do limite semanal consumido"
+            >
+              <path
+                class="gauge-track"
+                pathLength="100"
+                d="M 20 110 A 90 90 0 0 1 200 110"
+              ></path>
+
+              <path
+                id="gauge-progress"
+                class="gauge-progress"
+                pathLength="100"
+                d="M 20 110 A 90 90 0 0 1 200 110"
+              ></path>
+            </svg>
+
+            <div class="gauge-content">
+              <strong id="used-percent">--%</strong>
+              <span>consumido</span>
+            </div>
+          </div>
+
+          <p class="remaining">
+            <strong id="remaining-percent">--%</strong>
+            disponível
+          </p>
+
+          <div class="details-grid">
+            <div class="detail">
+              <span>Estado</span>
+              <strong id="status-value">Carregando</strong>
+            </div>
+
+            <div class="detail">
+              <span>Renovação</span>
+              <strong id="reset-value">--</strong>
+            </div>
+
+            <div class="detail">
+              <span>Plano</span>
+              <strong id="plan-value">--</strong>
+            </div>
+          </div>
+
+          <footer class="card-footer">
+            <span id="updated-at">
+              Buscando informações...
+            </span>
+
+            <button
+              id="refresh-button"
+              type="button"
+            >
+              Atualizar
+            </button>
+          </footer>
+
+          <p
+            id="error-message"
+            class="error-message"
+            role="alert"
+            hidden
+          ></p>
+        </article>
+
+        <!-- Painel secundário: ritmo diário -->
+        <article
+          id="pace-card"
+          class="card pace-card"
+          data-pace="high"
+        >
+          <header class="card-header">
+            <div>
+              <p class="card-eyebrow">ANÁLISE DE CONSUMO</p>
+              <h2>Ritmo de hoje</h2>
+            </div>
+
+            <span
+              id="pace-label"
+              class="pace-badge"
+            >
+              Calculando
+            </span>
+          </header>
+
+          <section class="today-highlight">
+            <div>
+              <span class="metric-label">
+                Tokens consumidos hoje
+              </span>
+
+              <strong
+                id="today-tokens"
+                class="today-value"
+              >
+                —
+              </strong>
+
+              <p class="metric-support">
+                <span id="today-vs-average">—</span>
+                da sua média por dia ativo
+              </p>
+            </div>
+
+            <div class="today-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24">
+                <path
+                  d="M13 2 4.5 13h6L10 22l9.5-12h-6L13 2Z"
+                ></path>
+              </svg>
+            </div>
+          </section>
+
+          <section class="metrics-grid">
+            <div class="metric-box">
+              <span>Média por dia ativo</span>
+
+              <strong id="average-day-tokens">
+                —
+              </strong>
+
+              <small>
+                Base:
+                <span id="active-days">—</span>
+                dias anteriores
+              </small>
+            </div>
+
+            <div class="metric-box">
+              <span>Total no mês</span>
+
+              <strong id="month-tokens">
+                —
+              </strong>
+
+              <small>Tokens acumulados</small>
+            </div>
+
+            <div class="metric-box">
+              <span>Margem diária</span>
+
+              <strong id="daily-budget">
+                —
+              </strong>
+
+              <small>Do limite por dia restante</small>
+            </div>
+          </section>
+
+          <section class="pace-comparison">
+            <div class="section-heading">
+              <div>
+                <h3>Ritmo da semana</h3>
+
+                <p>
+                  Consumo real comparado ao ritmo esperado.
+                </p>
+              </div>
+            </div>
+
+            <div class="progress-item">
+              <div class="progress-label">
+                <span>Consumo real</span>
+                <strong id="actual-weekly-percent">—</strong>
+              </div>
+
+              <div class="progress-track">
+                <div
+                  id="actual-pace-bar"
+                  class="progress-fill actual-fill"
+                ></div>
+              </div>
+            </div>
+
+            <div class="progress-item">
+              <div class="progress-label">
+                <span>Ritmo esperado até agora</span>
+                <strong id="expected-weekly-percent">—</strong>
+              </div>
+
+              <div class="progress-track">
+                <div
+                  id="expected-pace-bar"
+                  class="progress-fill expected-fill"
+                ></div>
+              </div>
+            </div>
+          </section>
+
+          <section class="pace-context">
+            <div>
+              <span>Diferença do ritmo</span>
+              <strong id="difference-points">—</strong>
+            </div>
+
+            <div>
+              <span>Dias até renovar</span>
+              <strong id="remaining-days">—</strong>
+            </div>
+          </section>
+
+          <section class="recommendation">
+            <div class="recommendation-icon">
+              !
+            </div>
+
+            <div>
+              <span>Recomendação</span>
+
+              <strong id="recommendation-text">
+                Aguardando os dados do Codex.
+              </strong>
+            </div>
+          </section>
+
+          <p class="information-note">
+            Tokens e percentual semanal são medidas diferentes.
+            A recomendação considera o ritmo da janela de uso.
+          </p>
+        </article>
+      </section>
+    </main>
+
+    <script src="/app.js"></script>
+  </body>
+</html>

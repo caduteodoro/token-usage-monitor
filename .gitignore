@@ -1,0 +1,44 @@
+# Dependencies
+node_modules/
+
+# Local runtime data
+.runtime/
+*.log
+*.pid
+
+# Environment and local secrets
+.env
+.env.*
+!.env.example
+.codex/
+credentials/
+secrets/
+sessions/
+tokens/
+*.token
+*.tokens
+*.session
+credentials.json
+
+# Private keys and certificates
+*.pem
+*.key
+*.pfx
+*.p12
+
+# Editors and operating system
+.vscode/
+*.code-workspace
+.idea/
+.DS_Store
+Thumbs.db
+Desktop.ini
+*.tmp
+*.temp
+~$*
+
+# npm diagnostics
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
